@@ -11,7 +11,7 @@ Schema: upstream/spec/unreleased/json-schema/schema.agentic_checkout.json (draft
 Requires Python 3.12+.
 
 ```powershell
-cd C:\dev\acp-343-conformance-runner
+cd acp-343-conformance-runner
 py -3.12 -m venv .venv
 .venv\Scripts\python -m pip install -r requirements.txt
 .venv\Scripts\python runner.py
