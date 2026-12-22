@@ -1,0 +1,26 @@
+{
+  "repository": "cleitonaugusto/agentic-commerce-protocol",
+  "commit_sha": "13b9b7ac2bdbf46228d3091b56be6c03b5348fb2",
+  "files": {
+    "examples/unreleased/conformance.approved_completion.json": {
+      "url": "https://raw.githubusercontent.com/cleitonaugusto/agentic-commerce-protocol/13b9b7ac2bdbf46228d3091b56be6c03b5348fb2/examples/unreleased/conformance.approved_completion.json",
+      "byte_length": 36810,
+      "sha256": "8f8538a44950642ea8afce5c89c144114a39d021ef84c5341aa205d7776b295e"
+    },
+    "spec/unreleased/json-schema/schema.agentic_checkout.json": {
+      "url": "https://raw.githubusercontent.com/cleitonaugusto/agentic-commerce-protocol/13b9b7ac2bdbf46228d3091b56be6c03b5348fb2/spec/unreleased/json-schema/schema.agentic_checkout.json",
+      "byte_length": 137509,
+      "sha256": "d2be708f09c73593b12e0a022d678657ccac1663a0c708b817835e8ecff53f39"
+    },
+    "rfcs/rfc.agentic_checkout.md": {
+      "url": "https://raw.githubusercontent.com/cleitonaugusto/agentic-commerce-protocol/13b9b7ac2bdbf46228d3091b56be6c03b5348fb2/rfcs/rfc.agentic_checkout.md",
+      "byte_length": 42145,
+      "sha256": "4fdfd35fcf0fad45bd91d60cd7ba40fff3c9baedc9300dec1d12b9acd7664aa4"
+    },
+    "spec/unreleased/openapi/openapi.agentic_checkout.yaml": {
+      "url": "https://raw.githubusercontent.com/cleitonaugusto/agentic-commerce-protocol/13b9b7ac2bdbf46228d3091b56be6c03b5348fb2/spec/unreleased/openapi/openapi.agentic_checkout.yaml",
+      "byte_length": 128292,
+      "sha256": "4d0dde49647cc783f3d28242f3e51940edb55325d815b8f9a9732f4444a31b02"
+    }
+  }
+}
