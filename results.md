@@ -1,6 +1,6 @@
 # PR #343 approved-completion conformance — cold run
 
-Target: `cleitonaugusto/agentic-commerce-protocol` @ `13b9b7ac2bdbf46228d3091b56be6c03b5348fb2`
+Target: `cleitonaugusto/agentic-commerce-protocol` @ `ceb8ebca85554bfcedaf2627836e295759e5ba42`
 Vectors: 31 cases. Proposed (upstream `status: proposed`): 5c-same-total-return-policy, 7d-3ds-no-metadata-is-a-decline, 7e-3ds-different-credential-refused, 7f-3ds-hold-ends-at-token-expiry, 7g-3ds-complete-without-result-while-held, 7h-3ds-update-during-hold-ends-it, 7i-3ds-second-challenge-declined, 8a-refusal-is-recorded.
 Schema draft: `https://json-schema.org/draft/2020-12/schema` via Draft202012Validator (jsonschema 4.26.0).
 
@@ -64,14 +64,14 @@ OpenAPI parity: oneOf present=True, code discriminator present=True. OpenAPI mir
 | `5e-same-total-marketplace-seller` | No | Yes | $.line_items[0].marketplace_seller_details |
 | `7h-3ds-update-during-hold-ends-it` | No | Yes | $.fulfillment |
 
-Minimal = received approved_purchase + recomputed amount/currency/hash + code + charged:false. For same-total refusals approved==recomputed, so the minimal record cannot identify the moved term. Extended adds expected/current revision and the changed-field list.
+Minimal = received approved_purchase + recomputed amount/currency/hash + code + charged:false; for session_changed also expected_revision (if any) + held revision. For same-total refusals approved==recomputed, so even with both revisions the minimal record cannot identify the moved term. Extended adds the changed-field list.
 
 ## Vector ambiguities
 
 - 7c vs 7d inputs differ only in free-text `issuer` (metadata availability); the hold/decline discriminator is prose, not structured data. Runner reads it generically.
 - 17 cases carry no complete.idempotency_key (1-partial-amount, 1b-tax-added-after-approval, 2a-shipping-changed-both-stale, 2b-shipping-changed-digest-stale, ...); idempotency is untestable there and the runner proceeds keyless.
 - expect.status includes prose forms ('decline (payment_declined or similar)', 'refused as for an expired token', '4xx', 'decline'); judged generically.
-- expect uses `charged_total` throughout; no bare `charged` key appears in expect at 13b9b7a (8a refusal_record also uses charged_total). Runner accepts both spellings.
+- expect uses `charged_total` throughout; no bare `charged` key appears in expect at ceb8ebc (8a refusal_record also uses charged_total). Runner accepts both spellings.
 - 5a session-level `disclosures` maps to schema `$.line_items[0].disclosures` per expect.message_param.
 - 5e stores seller under session["line_item_fields"]; judged via diff to $.line_items[0].marketplace_seller_details.
 - 4a/4c/4e expect has no `status` (only refused_by/charged_total); judged on refused_by + charge. seller_clock_offset_s threshold unpinned by vectors; harness uses 300s advisory threshold.

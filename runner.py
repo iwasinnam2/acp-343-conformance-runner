@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Standalone in-memory reference conformance harness for agentic-commerce-protocol PR #343.
 
-Target: cleitonaugusto/agentic-commerce-protocol @ 13b9b7ac2bdbf46228d3091b56be6c03b5348fb2
+Target: cleitonaugusto/agentic-commerce-protocol @ ceb8ebca85554bfcedaf2627836e295759e5ba42
 Vectors: upstream/examples/unreleased/conformance.approved_completion.json
 Schema:  upstream/spec/unreleased/json-schema/schema.agentic_checkout.json (draft 2020-12)
 
@@ -22,7 +22,7 @@ UPSTREAM = ROOT / "upstream"
 VECTORS_PATH = UPSTREAM / "examples" / "unreleased" / "conformance.approved_completion.json"
 SCHEMA_PATH = UPSTREAM / "spec" / "unreleased" / "json-schema" / "schema.agentic_checkout.json"
 OPENAPI_PATH = UPSTREAM / "spec" / "unreleased" / "openapi" / "openapi.agentic_checkout.yaml"
-TARGET_COMMIT = "13b9b7ac2bdbf46228d3091b56be6c03b5348fb2"
+TARGET_COMMIT = "ceb8ebca85554bfcedaf2627836e295759e5ba42"
 # Seller-clock advisory skew threshold (seconds). Vectors pin no threshold;
 # 4d/4e exercise offsets of 30s / excess of 20s. Wider than any vector excess.
 SKEW_THRESHOLD_S = 300
@@ -337,6 +337,10 @@ class ReferenceStore:
         rec = recomputed_approved(current_session)
         minimal = {"code": code, "approved_purchase": copy.deepcopy(received_approved),
                    "recomputed": rec, "charged": False, "charged_total": 0}
+        # §6.9 (ceb8ebc): a session_changed record also carries both revisions.
+        if code == "session_changed":
+            minimal["expected_revision"] = expected_revision
+            minimal["revision"] = current_session.get("revision")
         extended = {"expected_revision": expected_revision,
                     "current_revision": current_session.get("revision"),
                     "changes": copy.deepcopy(changes)}
@@ -777,13 +781,16 @@ def audit_6_9(results):
         for rec in recs:
             changed_fields += [c.get("field") for c in (rec.get("extended_diagnostic") or {}).get("changes") or []]
         ext = recs[0].get("extended_diagnostic") if recs else {}
+        minimal = recs[0].get("minimal_6_9") if recs else {}
         rows.append({"case": r["id"], "proposed": r["proposed"],
-                     "minimal": recs[0].get("minimal_6_9") if recs else None,
+                     "minimal": minimal,
+                     "minimal_expected_revision": minimal.get("expected_revision"),
+                     "minimal_revision": minimal.get("revision"),
                      "extended_expected": ext.get("expected_revision"),
                      "extended_current": ext.get("current_revision"),
                      "changed_fields": changed_fields,
                      "minimal_can_say_why": False, "extended_can_say_why": bool(changed_fields),
-                     "minimal_assessment": "No: identical approved==recomputed (same total/hash); minimal record cannot say which term moved.",
+                     "minimal_assessment": "No: identical approved==recomputed (same total/hash) and revisions alone do not name the moved term.",
                      "extended_assessment": ("Yes: " + ", ".join(changed_fields)) if changed_fields else "No: no changed-field list retained."})
     return rows
 
@@ -803,7 +810,7 @@ def ambiguities(cases):
                "idempotency is untestable there and the runner proceeds keyless.")
     out.append("expect.status includes prose forms ('decline (payment_declined or similar)', "
                "'refused as for an expired token', '4xx', 'decline'); judged generically.")
-    out.append("expect uses `charged_total` throughout; no bare `charged` key appears in expect at 13b9b7a "
+    out.append("expect uses `charged_total` throughout; no bare `charged` key appears in expect at ceb8ebc "
                "(8a refusal_record also uses charged_total). Runner accepts both spellings.")
     out.append("5a session-level `disclosures` maps to schema `$.line_items[0].disclosures` per expect.message_param.")
     out.append("5e stores seller under session[\"line_item_fields\"]; judged via diff to $.line_items[0].marketplace_seller_details.")
@@ -856,9 +863,10 @@ def write_results_md(payload):
     for row in payload["audit_6_9"]:
         lines.append(f"| `{row['case']}` | No | {'Yes' if row['extended_can_say_why'] else 'No'} | {', '.join(row['changed_fields']) or '—'} |")
     lines.append("")
-    lines.append("Minimal = received approved_purchase + recomputed amount/currency/hash + code + charged:false. "
-                 "For same-total refusals approved==recomputed, so the minimal record cannot identify the moved term. "
-                 "Extended adds expected/current revision and the changed-field list.")
+    lines.append("Minimal = received approved_purchase + recomputed amount/currency/hash + code + charged:false; "
+                 "for session_changed also expected_revision (if any) + held revision. "
+                 "For same-total refusals approved==recomputed, so even with both revisions the minimal record "
+                 "cannot identify the moved term. Extended adds the changed-field list.")
     lines.append("")
     lines.append("## Vector ambiguities")
     lines.append("")

@@ -1,5 +1,5 @@
 {
-  "target_commit": "13b9b7ac2bdbf46228d3091b56be6c03b5348fb2",
+  "target_commit": "ceb8ebca85554bfcedaf2627836e295759e5ba42",
   "vector_count": 31,
   "proposed_ids": [
     "5c-same-total-return-policy",
@@ -555,7 +555,9 @@
               "line_items_hash": "ebad893fef0800e76ca809a7fad2ef14f37aba1ab54876d1efbcda88e4fe0cba"
             },
             "charged": false,
-            "charged_total": 0
+            "charged_total": 0,
+            "expected_revision": "rev_1",
+            "revision": "rev_2"
           },
           "extended_diagnostic": {
             "expected_revision": "rev_1",
@@ -948,7 +950,9 @@
               "line_items_hash": "ebad893fef0800e76ca809a7fad2ef14f37aba1ab54876d1efbcda88e4fe0cba"
             },
             "charged": false,
-            "charged_total": 0
+            "charged_total": 0,
+            "expected_revision": "rev_1",
+            "revision": "rev_2"
           },
           "extended_diagnostic": {
             "expected_revision": "rev_1",
@@ -1264,7 +1268,9 @@
               "line_items_hash": "ebad893fef0800e76ca809a7fad2ef14f37aba1ab54876d1efbcda88e4fe0cba"
             },
             "charged": false,
-            "charged_total": 0
+            "charged_total": 0,
+            "expected_revision": "rev_1",
+            "revision": "rev_1"
           },
           "extended_diagnostic": {
             "expected_revision": "rev_1",
@@ -1554,7 +1560,9 @@
               "line_items_hash": "ebad893fef0800e76ca809a7fad2ef14f37aba1ab54876d1efbcda88e4fe0cba"
             },
             "charged": false,
-            "charged_total": 0
+            "charged_total": 0,
+            "expected_revision": "rev_1",
+            "revision": "rev_2"
           },
           "extended_diagnostic": {
             "expected_revision": "rev_1",
@@ -1723,7 +1731,9 @@
               "line_items_hash": "ebad893fef0800e76ca809a7fad2ef14f37aba1ab54876d1efbcda88e4fe0cba"
             },
             "charged": false,
-            "charged_total": 0
+            "charged_total": 0,
+            "expected_revision": "rev_1",
+            "revision": "rev_2"
           },
           "extended_diagnostic": {
             "expected_revision": "rev_1",
@@ -1907,7 +1917,9 @@
               "line_items_hash": "ebad893fef0800e76ca809a7fad2ef14f37aba1ab54876d1efbcda88e4fe0cba"
             },
             "charged": false,
-            "charged_total": 0
+            "charged_total": 0,
+            "expected_revision": "rev_1",
+            "revision": "rev_2"
           },
           "extended_diagnostic": {
             "expected_revision": "rev_1",
@@ -2101,7 +2113,9 @@
               "line_items_hash": "ebad893fef0800e76ca809a7fad2ef14f37aba1ab54876d1efbcda88e4fe0cba"
             },
             "charged": false,
-            "charged_total": 0
+            "charged_total": 0,
+            "expected_revision": "rev_1",
+            "revision": "rev_2"
           },
           "extended_diagnostic": {
             "expected_revision": "rev_1",
@@ -2285,7 +2299,9 @@
               "line_items_hash": "ebad893fef0800e76ca809a7fad2ef14f37aba1ab54876d1efbcda88e4fe0cba"
             },
             "charged": false,
-            "charged_total": 0
+            "charged_total": 0,
+            "expected_revision": "rev_1",
+            "revision": "rev_2"
           },
           "extended_diagnostic": {
             "expected_revision": "rev_1",
@@ -3204,7 +3220,9 @@
               "line_items_hash": "ebad893fef0800e76ca809a7fad2ef14f37aba1ab54876d1efbcda88e4fe0cba"
             },
             "charged": false,
-            "charged_total": 0
+            "charged_total": 0,
+            "expected_revision": "rev_1",
+            "revision": "rev_2"
           },
           "extended_diagnostic": {
             "expected_revision": "rev_1",
@@ -3526,8 +3544,12 @@
           "line_items_hash": "ebad893fef0800e76ca809a7fad2ef14f37aba1ab54876d1efbcda88e4fe0cba"
         },
         "charged": false,
-        "charged_total": 0
+        "charged_total": 0,
+        "expected_revision": "rev_1",
+        "revision": "rev_2"
       },
+      "minimal_expected_revision": "rev_1",
+      "minimal_revision": "rev_2",
       "extended_expected": "rev_1",
       "extended_current": "rev_2",
       "changed_fields": [
@@ -3535,7 +3557,7 @@
       ],
       "minimal_can_say_why": false,
       "extended_can_say_why": true,
-      "minimal_assessment": "No: identical approved==recomputed (same total/hash); minimal record cannot say which term moved.",
+      "minimal_assessment": "No: identical approved==recomputed (same total/hash) and revisions alone do not name the moved term.",
       "extended_assessment": "Yes: $.fulfillment"
     },
     {
@@ -3554,8 +3576,12 @@
           "line_items_hash": "ebad893fef0800e76ca809a7fad2ef14f37aba1ab54876d1efbcda88e4fe0cba"
         },
         "charged": false,
-        "charged_total": 0
+        "charged_total": 0,
+        "expected_revision": "rev_1",
+        "revision": "rev_2"
       },
+      "minimal_expected_revision": "rev_1",
+      "minimal_revision": "rev_2",
       "extended_expected": "rev_1",
       "extended_current": "rev_2",
       "changed_fields": [
@@ -3563,7 +3589,7 @@
       ],
       "minimal_can_say_why": false,
       "extended_can_say_why": true,
-      "minimal_assessment": "No: identical approved==recomputed (same total/hash); minimal record cannot say which term moved.",
+      "minimal_assessment": "No: identical approved==recomputed (same total/hash) and revisions alone do not name the moved term.",
       "extended_assessment": "Yes: $.tax"
     },
     {
@@ -3582,8 +3608,12 @@
           "line_items_hash": "ebad893fef0800e76ca809a7fad2ef14f37aba1ab54876d1efbcda88e4fe0cba"
         },
         "charged": false,
-        "charged_total": 0
+        "charged_total": 0,
+        "expected_revision": "rev_1",
+        "revision": "rev_2"
       },
+      "minimal_expected_revision": "rev_1",
+      "minimal_revision": "rev_2",
       "extended_expected": "rev_1",
       "extended_current": "rev_2",
       "changed_fields": [
@@ -3591,7 +3621,7 @@
       ],
       "minimal_can_say_why": false,
       "extended_can_say_why": true,
-      "minimal_assessment": "No: identical approved==recomputed (same total/hash); minimal record cannot say which term moved.",
+      "minimal_assessment": "No: identical approved==recomputed (same total/hash) and revisions alone do not name the moved term.",
       "extended_assessment": "Yes: $.line_items[0].disclosures"
     },
     {
@@ -3610,8 +3640,12 @@
           "line_items_hash": "ebad893fef0800e76ca809a7fad2ef14f37aba1ab54876d1efbcda88e4fe0cba"
         },
         "charged": false,
-        "charged_total": 0
+        "charged_total": 0,
+        "expected_revision": "rev_1",
+        "revision": "rev_2"
       },
+      "minimal_expected_revision": "rev_1",
+      "minimal_revision": "rev_2",
       "extended_expected": "rev_1",
       "extended_current": "rev_2",
       "changed_fields": [
@@ -3619,7 +3653,7 @@
       ],
       "minimal_can_say_why": false,
       "extended_can_say_why": true,
-      "minimal_assessment": "No: identical approved==recomputed (same total/hash); minimal record cannot say which term moved.",
+      "minimal_assessment": "No: identical approved==recomputed (same total/hash) and revisions alone do not name the moved term.",
       "extended_assessment": "Yes: $.locale"
     },
     {
@@ -3638,8 +3672,12 @@
           "line_items_hash": "ebad893fef0800e76ca809a7fad2ef14f37aba1ab54876d1efbcda88e4fe0cba"
         },
         "charged": false,
-        "charged_total": 0
+        "charged_total": 0,
+        "expected_revision": "rev_1",
+        "revision": "rev_2"
       },
+      "minimal_expected_revision": "rev_1",
+      "minimal_revision": "rev_2",
       "extended_expected": "rev_1",
       "extended_current": "rev_2",
       "changed_fields": [
@@ -3647,7 +3685,7 @@
       ],
       "minimal_can_say_why": false,
       "extended_can_say_why": true,
-      "minimal_assessment": "No: identical approved==recomputed (same total/hash); minimal record cannot say which term moved.",
+      "minimal_assessment": "No: identical approved==recomputed (same total/hash) and revisions alone do not name the moved term.",
       "extended_assessment": "Yes: $.links[0]"
     },
     {
@@ -3666,8 +3704,12 @@
           "line_items_hash": "ebad893fef0800e76ca809a7fad2ef14f37aba1ab54876d1efbcda88e4fe0cba"
         },
         "charged": false,
-        "charged_total": 0
+        "charged_total": 0,
+        "expected_revision": "rev_1",
+        "revision": "rev_2"
       },
+      "minimal_expected_revision": "rev_1",
+      "minimal_revision": "rev_2",
       "extended_expected": "rev_1",
       "extended_current": "rev_2",
       "changed_fields": [
@@ -3675,7 +3717,7 @@
       ],
       "minimal_can_say_why": false,
       "extended_can_say_why": true,
-      "minimal_assessment": "No: identical approved==recomputed (same total/hash); minimal record cannot say which term moved.",
+      "minimal_assessment": "No: identical approved==recomputed (same total/hash) and revisions alone do not name the moved term.",
       "extended_assessment": "Yes: $.fulfillment_options[0].latest_delivery_time"
     },
     {
@@ -3694,8 +3736,12 @@
           "line_items_hash": "ebad893fef0800e76ca809a7fad2ef14f37aba1ab54876d1efbcda88e4fe0cba"
         },
         "charged": false,
-        "charged_total": 0
+        "charged_total": 0,
+        "expected_revision": "rev_1",
+        "revision": "rev_2"
       },
+      "minimal_expected_revision": "rev_1",
+      "minimal_revision": "rev_2",
       "extended_expected": "rev_1",
       "extended_current": "rev_2",
       "changed_fields": [
@@ -3703,7 +3749,7 @@
       ],
       "minimal_can_say_why": false,
       "extended_can_say_why": true,
-      "minimal_assessment": "No: identical approved==recomputed (same total/hash); minimal record cannot say which term moved.",
+      "minimal_assessment": "No: identical approved==recomputed (same total/hash) and revisions alone do not name the moved term.",
       "extended_assessment": "Yes: $.line_items[0].marketplace_seller_details"
     },
     {
@@ -3722,8 +3768,12 @@
           "line_items_hash": "ebad893fef0800e76ca809a7fad2ef14f37aba1ab54876d1efbcda88e4fe0cba"
         },
         "charged": false,
-        "charged_total": 0
+        "charged_total": 0,
+        "expected_revision": "rev_1",
+        "revision": "rev_2"
       },
+      "minimal_expected_revision": "rev_1",
+      "minimal_revision": "rev_2",
       "extended_expected": "rev_1",
       "extended_current": "rev_2",
       "changed_fields": [
@@ -3731,7 +3781,7 @@
       ],
       "minimal_can_say_why": false,
       "extended_can_say_why": true,
-      "minimal_assessment": "No: identical approved==recomputed (same total/hash); minimal record cannot say which term moved.",
+      "minimal_assessment": "No: identical approved==recomputed (same total/hash) and revisions alone do not name the moved term.",
       "extended_assessment": "Yes: $.fulfillment"
     }
   ],
@@ -3739,7 +3789,7 @@
     "7c vs 7d inputs differ only in free-text `issuer` (metadata availability); the hold/decline discriminator is prose, not structured data. Runner reads it generically.",
     "17 cases carry no complete.idempotency_key (1-partial-amount, 1b-tax-added-after-approval, 2a-shipping-changed-both-stale, 2b-shipping-changed-digest-stale, ...); idempotency is untestable there and the runner proceeds keyless.",
     "expect.status includes prose forms ('decline (payment_declined or similar)', 'refused as for an expired token', '4xx', 'decline'); judged generically.",
-    "expect uses `charged_total` throughout; no bare `charged` key appears in expect at 13b9b7a (8a refusal_record also uses charged_total). Runner accepts both spellings.",
+    "expect uses `charged_total` throughout; no bare `charged` key appears in expect at ceb8ebc (8a refusal_record also uses charged_total). Runner accepts both spellings.",
     "5a session-level `disclosures` maps to schema `$.line_items[0].disclosures` per expect.message_param.",
     "5e stores seller under session[\"line_item_fields\"]; judged via diff to $.line_items[0].marketplace_seller_details.",
     "4a/4c/4e expect has no `status` (only refused_by/charged_total); judged on refused_by + charge. seller_clock_offset_s threshold unpinned by vectors; harness uses 300s advisory threshold.",

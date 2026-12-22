@@ -4,7 +4,7 @@ Standalone in-memory reference conformance harness for PR #343. NOT a
 production checkout store; PSP and clocks are test doubles.
 
 Target: cleitonaugusto/agentic-commerce-protocol
-Commit: 13b9b7ac2bdbf46228d3091b56be6c03b5348fb2
+Commit: ceb8ebca85554bfcedaf2627836e295759e5ba42
 Vectors: upstream/examples/unreleased/conformance.approved_completion.json (31 cases)
 Schema: upstream/spec/unreleased/json-schema/schema.agentic_checkout.json (draft 2020-12)
 
